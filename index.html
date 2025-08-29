@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDP塗り絵本出版完全ガイド</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '📚';
+            font-size: 2em;
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .main-title {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .flow-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #ff6b6b, #ee5a24);
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a24);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .step-details {
+            color: #636e72;
+            line-height: 1.6;
+        }
+
+        .step-details ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .step-details li {
+            margin-bottom: 5px;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .price-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .benefit {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            background: #2d3436;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-top: 10px;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .cta:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">KDP 塗り絵本出版</h1>
+            <h2 class="subtitle">完全攻略ガイド</h2>
+            <div class="highlight">初期費用ゼロで世界に販売！</div>
+        </div>
+
+        <div class="content">
+            <div class="flow-section">
+                <h3 class="section-title">出版までの流れ</h3>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">アカウント作成</div>
+                        <div class="step-details">
+                            Amazon KDP に登録し、基本設定を完了
+                            <ul>
+                                <li>銀行口座情報の登録</li>
+                                <li>税情報の入力</li>
+                                <li>身元確認書類の提出</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">塗り絵データ作成</div>
+                        <div class="step-details">
+                            プロ品質の塗り絵を制作
+                            <ul>
+                                <li>サイズ：8.5×11インチ（アメリカ標準）</li>
+                                <li>PDF形式で入稿</li>
+                                <li>最低24ページ以上推奨</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">表紙デザイン作成</div>
+                        <div class="step-details">
+                            目を引く魅力的な表紙をデザイン
+                            <ul>
+                                <li>CanvaやPhotoshopを活用</li>
+                                <li>表紙と裏表紙を1枚のPDFで作成</li>
+                                <li>高解像度での制作必須</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">KDPにアップロード</div>
+                        <div class="step-details">
+                            本の情報を登録し、ファイルをアップロード
+                            <ul>
+                                <li>タイトル・著者名・説明文を入力</li>
+                                <li>適切なカテゴリ選択（趣味、クラフト、子供向け）</li>
+                                <li>キーワード設定で検索性向上</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">価格設定</div>
+                        <div class="step-details">
+                            市場価格を参考に適切な価格を設定
+                            <ul>
+                                <li>一般的な価格帯：$3.99〜$9.99</li>
+                                <li>印刷コストを考慮した利益計算</li>
+                                <li>競合他社の価格調査</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">販売開始</div>
+                        <div class="step-details">
+                            世界中のAmazonで販売開始！
+                            <ul>
+                                <li>Amazon検索結果に表示</li>
+                                <li>日本・米国・欧州同時販売</li>
+                                <li>24時間以内に販売開始</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-section">
+                <div class="price-title">🎯 KDP出版のメリット</div>
+                <div class="benefits">
+                    <div class="benefit">
+                        <div class="benefit-icon">💰</div>
+                        <div>初期費用ゼロ</div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">🌍</div>
+                        <div>世界同時販売</div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">📈</div>
+                        <div>最大70%ロイヤリティ</div>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">🚀</div>
+                        <div>即座に販売開始</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>🎨 あなたの塗り絵本を世界に届けましょう！ 🎨</div>
+            <div class="cta">今すぐKDPを始める</div>
+        </div>
+    </div>
+
+    <script>
+        // スムーズなアニメーション効果
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.step');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            steps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(step);
+            });
+
+            // CTAボタンのクリック効果
+            document.querySelector('.cta').addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.05)';
+                }, 100);
+                
+                // 実際のリンクがあればここで遷移
+                console.log('KDP登録ページへ遷移');
+            });
+        });
+    </script>
+</body>
+</html>
